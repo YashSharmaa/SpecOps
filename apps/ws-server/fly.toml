@@ -1,0 +1,53 @@
+# Fly.io deployment configuration for WebSocket server
+
+app = "specorchestrator-ws"
+primary_region = "iad" # US East
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "4444"
+  YDOC_PERSISTENCE_INTERVAL = "30000"
+  YDOC_GC_ENABLED = "true"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 4444
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type = "connections"
+    hard_limit = 25000
+    soft_limit = 20000
+
+  [[services.tcp_checks]]
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "5s"
+    restart_limit = 0
+
+  [[services.http_checks]]
+    interval = "10s"
+    timeout = "2s"
+    grace_period = "5s"
+    method = "get"
+    path = "/health"
+    protocol = "http"
+
+[deploy]
+  strategy = "rolling"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256

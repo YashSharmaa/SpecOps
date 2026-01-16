@@ -1,0 +1,31 @@
+{
+  "name": "@specorchestrator/ws-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebSocket server for real-time CRDT collaboration",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.16.0",
+    "yjs": "^13.6.10",
+    "y-websocket": "^1.5.0",
+    "y-protocols": "^1.0.6",
+    "lib0": "^0.2.91",
+    "@supabase/supabase-js": "^2.39.1",
+    "@clerk/backend": "^0.38.4",
+    "dotenv": "^16.3.1",
+    "nanoid": "^5.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0",
+    "tsup": "^8.0.1"
+  }
+}

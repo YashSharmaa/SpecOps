@@ -1,0 +1,60 @@
+{
+  "name": "specorchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-Driven Collaborative Specification Development Platform",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=web",
+    "dev:ws": "turbo run dev --filter=ws-server",
+    "build": "turbo run build",
+    "build:web": "turbo run build --filter=web",
+    "build:ws": "turbo run build --filter=ws-server",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint -- --fix",
+    "test": "turbo run test",
+    "test:watch": "turbo run test -- --watch",
+    "test:coverage": "turbo run test -- --coverage",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "type-check": "turbo run type-check",
+    "db:push": "cd packages/database && supabase db push",
+    "db:reset": "cd packages/database && supabase db reset",
+    "db:types": "cd packages/database && supabase gen types typescript --local > src/types-generated.ts",
+    "db:migrate": "cd packages/database && supabase migration new",
+    "deploy:web": "vercel --prod",
+    "deploy:ws": "cd apps/ws-server && fly deploy",
+    "deploy:all": "pnpm db:push && pnpm deploy:web && pnpm deploy:ws",
+    "validate:env": "node scripts/validate-env.js",
+    "verify:build": "node scripts/verify-build.js",
+    "setup": "pnpm install && pnpm verify:build && pnpm validate:env",
+    "start": "pnpm dev",
+    "precommit": "pnpm lint && pnpm type-check",
+    "postinstall": "echo '\n✅ Dependencies installed!\n📖 New here? Read README.md\n🚀 Ready to code? Run: pnpm setup\n'"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.3",
+    "@eslint/js": "^9.39.2",
+    "@turbo/gen": "^1.11.2",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.5.9",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.1.1",
+    "turbo": "^1.11.2",
+    "typescript": "^5.3.3"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
